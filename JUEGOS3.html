@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee con Zuri</title>
+  <link rel="stylesheet" href="CSS/Cuentos.css" />
+  <link rel="icon" href="Images/Zuri_ico.png" type="image/png" />
+</head>
+<body>
+  <!-- Menú -->
+  <nav class="nav01">
+    <a href="index.html" class="nav-item01">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item01">Leer</a>
+    <a href="JUEGOS3.html" class="nav-item01">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item01">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item01">Contacto</a>
+  </nav>
+
+  <!-- Cuentos -->
+  <main>
+    <ul class="slider">
+      <li class="item" style="background-image: url('Images/Imagenes_Cuestionarios/Perro\ Mal.png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"Atrapa  a Yoyo"</h2>
+            <p class="description">Yoyo corre sin parar… ¡y tú tienes que atraparlo todas las veces que puedas! ¿Cuántas veces lo lograrás?. </p>
+            <button onclick="location.href='Juego_Atrapado.html'">Jugar ahora</button>
+          </div>
+        </div>
+      </li>
+      <li class="item" style="background-image: url('Images/Imagenes_Memorama/Carta\ 2.png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"Memoria de Panda"</h2>
+            <p class="description">Un divertido memorama donde tendrás que encontrar las parejas escondidas. ¡Pon a prueba tu memoria!.</p>
+            <button onclick="location.href='MEMORAMA.html'">Jugar ahora</button>
+          </div>
+        </div>
+      </li>
+      <li class="item" style="background-image: url('Images/Imagenes_Pcuentos/Nube.png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"Pequeña tormenta"</h2>
+            <p class="description">Atrapa todas las gotas que Solita deja caer.</p>
+            <button onclick="location.href='Juego_Globos.html'">Jugar ahora </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+  
+  
+
+    <!-- Controles -->
+  <div class="nav">
+    <button class="btn prev"><ion-icon name="chevron-back-outline"></ion-icon></button>
+    <button class="btn next"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+  </div>
+  <audio id="sound" src="Sounds/cambio.mp3" preload="auto"></audio>
+
+</main>
+  <!-- Scripts -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="JS/Cuentos.js"></script>
+</body>
+</html>

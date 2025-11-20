@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee con Zuri</title>
+  <link rel="stylesheet" href="CSS/Cuentos.css" />
+  <link rel="icon" href="Images/Zuri_ico.png" type="image/png" />
+</head>
+<body>
+  <!-- Menú -->
+  <nav class="nav01">
+    <a href="Index.html" class="nav-item01">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item01">Leer</a>
+    <a href="JUEGOS2.html" class="nav-item01">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item01">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item01">Contacto</a>
+  </nav>
+
+  <!-- Cuentos -->
+  <main>
+    <ul class="slider">
+      <li class="item" style="background-image: url('Images/Imagenes_Pcuentos/Cuento 1 (1).png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"¿Dónde está Yoyo?"</h2>
+            <p class="description">Conoce la historia de Yoyo, un perro curioso que se pierde, pero su dueña no parará hasta encontrarlo. </p>
+            <button onclick="location.href='Cuento_Yoyo.html'">Leer cuento</button>
+          </div>
+        </div>
+      </li>
+      <li class="item" style="background-image: url('Images/Imagenes_Pcuentos/Cuento 2 (1).png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"Coco, el panda dormilón"</h2>
+            <p class="description">Una importante lección que Coco aprendio, con la ayuda de su amigo el conejo, aprenderá que lo importante es atreverse.</p>
+            <button onclick="location.href='Cuento_Panda.html'">Leer cuento</button>
+          </div>
+        </div>
+      </li>
+      <li class="item" style="background-image: url('Images/Cuento\ 3.png')">
+        <div class="content">
+          <div class="texto-cuento">
+            <h2 class="title">"La nube Solita"</h2>
+            <p class="description">Una nube pequeñita se siente sola, hasta que el sol la invita a jugar… ¡y juntos crean una lluvia divertida!</p>
+            <button onclick="location.href='Cuento_Nube.html'">Leer cuento</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+  
+  
+
+    <!-- Controles -->
+  <div class="nav">
+    <button class="btn prev"><ion-icon name="chevron-back-outline"></ion-icon></button>
+    <button class="btn next"><ion-icon name="chevron-forward-outline"></ion-icon></button>
+  </div>
+  <audio id="sound" src="Sounds/cambio.mp3" preload="auto"></audio>
+
+</main>
+  <!-- Scripts -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script src="JS/Cuentos.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atrapa a Yoyo</title>
+  <link rel="icon" href="Images/Imagenes_juegos/Perro 1.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+     .menu-image {
+       width: 17px;
+       margin-bottom: 0px;
+     }
+     body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('Images/Imagenes_juegos/Fondo.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .centered {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      flex-direction: column;
+    }
+    .hud-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      background-color:#000000;
+      opacity: 0.9;
+      color: #fff;
+      font-size: 18px;
+      border-radius: 15px 25px;
+      border: solid#FCC31C;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      z-index: 999;
+      display: none;
+    }
+    .score, .timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #target {
+      width: 100px;
+      height: 100px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.3s ease;
+      display: none;
+    }
+    #target:hover {
+      transform: scale(1.1);
+    }
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F8746F;
+      color: white;
+      border: none;
+      padding: 17px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 25px;
+      margin-top: 15px;
+    }
+    .btn:hover {
+      background-color: #FCC31C;
+    }
+    #pauseBtn {
+      background-color: #fcc31c;;
+    }
+    #pauseBtn:hover {
+      background-color: #a74e4b;
+    }
+    #startScreen, #pauseMenu, #endScreen {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      color: white;
+      z-index: 3000;
+      display: none;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .visible {
+      display: flex !important;
+    }
+
+    /* Canvas del confetti */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* evita interferencias */
+  z-index: 9999; /* aseguramos que quede por encima de todo */
+}
+    
+  </style>
+</head>
+<body>
+  <!-- Menú de inicio -->
+  <div id="startScreen" class="centered visible">
+    <img src="Images/Imagenes_juegos/Perro 1.png" alt="Imagen de bienvenida" style="width: 200px; margin-bottom: 20px;" />
+    <h1>🐾 Atrapa a Yoyo 🦴</h1>
+    <button class="btn" onclick="startGame()">Iniciar Juego</button>
+    <button class="btn" onclick="goToCatalog()">Más Juegos</button>
+  </div>
+
+  <!-- Menú de pausa -->
+  <div id="pauseMenu" class="centered">
+    <h1>Juego en Pausa ⏸️</h1>
+    <button class="btn" onclick="resumeGame()">Reanudar</button>
+    <button class="btn" onclick="restartGame()">Reiniciar</button>
+    <button class="btn" onclick="goToMainMenu()">Salir</button>
+  </div>
+
+  <!-- Pantalla final -->
+  <div id="endScreen" class="centered">
+    <h1> 🦴 ¡Juego Terminado! 🦴</h1>
+    <div style="border: 3px solid #FCC31C; padding: 15px 25px; border-radius: 15px; background-color: rgba(255,255,255,0.1); color: #fff; font-size: 20px; margin-bottom: 20px;">
+      Veces que atrapaste a Yoyo: <span id="finalScore"></span>
+    </div>
+    <button class="btn" onclick="restartGame()">Jugar de nuevo</button>
+    <button class="btn" onclick="goToCatalog()">Más Juegos</button>
+    <button class="btn" onclick="goToMainMenu()">Salir</button>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud-container" id="hud">
+    <div class="score"><i class="fas fa-star"></i> Puntaje: <span id="score">0</span></div>
+    <div class="timer"><i class="fas fa-clock"></i> Tiempo: <span id="time">30</span>s</div>
+    <button class="btn" id="pauseBtn" onclick="pauseGame()">⏸</button>
+  </div>
+
+  <!-- Objetivo -->
+  <img src="Images/Imagenes_juegos/Perro 1.png" id="target" alt="Perro objetivo" />
+
+  <!-- Audio -->
+  <audio id="catchSound" src="Sounds/Sonidos_Atrapados/wof.mp3" preload="auto"></audio>
+  <audio id="endSound" src="Sounds/Sonidos_Atrapados/finjuego.mp3" preload="auto"></audio>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="main.js"></script>
+  <script>
+    let score = 0;
+    let timeLeft = 30;
+    let isPaused = false;
+    let timerInterval;
+    let moveInterval;
+
+    const scoreDisplay = document.getElementById('score');
+    const timeDisplay = document.getElementById('time');
+    const target = document.getElementById('target');
+    const hud = document.getElementById('hud');
+    const startScreen = document.getElementById('startScreen');
+    const pauseMenu = document.getElementById('pauseMenu');
+    const endScreen = document.getElementById('endScreen');
+    const finalScore = document.getElementById('finalScore');
+
+    const catchSound = document.getElementById('catchSound');
+    const endSound = document.getElementById('endSound');
+
+    function startGame() {
+      isPaused = false;
+      endScreen.classList.remove('visible');
+      pauseMenu.classList.remove('visible');
+      startScreen.classList.remove('visible');
+
+      hud.style.display = 'flex';
+      target.style.display = 'block';
+
+      score = 0;
+      timeLeft = 30;
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+
+      timerInterval = setInterval(updateTimer, 1000);
+      moveInterval = setInterval(() => {
+        if (!isPaused && timeLeft > 0) moveTarget();
+      }, 1500);
+
+      moveTarget();
+    }
+
+    function updateTimer() {
+      if (!isPaused && timeLeft > 0) {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+      }
+      if (timeLeft <= 0) {
+        endGame();
+      }
+    }
+
+    function moveTarget() {
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+
+      const maxX = screenWidth - target.offsetWidth;
+      const maxY = screenHeight - target.offsetHeight - 100;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      target.style.left = `${randomX}px`;
+      target.style.top = `${randomY}px`;
+    }
+
+    target.addEventListener('click', () => {
+      if (isPaused || timeLeft <= 0) return;
+      score++;
+      scoreDisplay.textContent = score;
+      catchSound.currentTime = 0;
+      catchSound.play();
+      moveTarget();
+    });
+
+    function pauseGame() {
+      isPaused = true;
+      clearInterval(timerInterval);
+      pauseMenu.classList.add('visible');
+    }
+
+    function resumeGame() {
+      isPaused = false;
+      pauseMenu.classList.remove('visible');
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function endGame() {
+      isPaused = true;
+      clearInterval(timerInterval);
+      clearInterval(moveInterval);
+      hud.style.display = 'none';
+      target.style.display = 'none';
+      endScreen.classList.add('visible');
+      finalScore.textContent = score;
+
+      endSound.play();
+
+      confetti({
+        particleCount: 150,
+        spread: 90,
+        origin: { y: 0.6 },
+      });
+    }
+    // Espera un poco para que el canvas se cree
+setTimeout(() => {
+  const confettiCanvas = document.querySelector('canvas');
+  if (confettiCanvas) {
+    confettiCanvas.style.position = 'fixed';
+    confettiCanvas.style.top = 0;
+    confettiCanvas.style.left = 0;
+    confettiCanvas.style.width = '100vw';
+    confettiCanvas.style.height = '100vh';
+    confettiCanvas.style.pointerEvents = 'none';
+    confettiCanvas.style.zIndex = 2000; // más alto que el panel negro
+  }
+}, 100);
+
+
+    function restartGame() {
+      isPaused = false;
+      endScreen.classList.remove('visible');
+      startGame();
+    }
+
+    function goToMainMenu() {
+      isPaused = true;
+      pauseMenu.classList.remove('visible');
+      endScreen.classList.remove('visible');
+      hud.style.display = 'none';
+      target.style.display = 'none';
+      clearInterval(timerInterval);
+      clearInterval(moveInterval);
+      startScreen.classList.add('visible');
+    }
+
+    function goToCatalog() {
+      window.location.href = "JUEGOS3.html";
+    }
+    
+  </script>
+</body>
+</html>

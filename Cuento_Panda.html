@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coco, el panda dormilón </title>
+    <link rel="stylesheet" href="CSS/cuento_Yoyo.css">
+    <link rel="icon" href="Images/icopanda.png" type="image/png">
+    <script defer src="JS/cuento_Yoyo.js"></script>
+    
+</head>
+<body>
+
+        
+<nav class="nav">
+   
+    <a href="Index.html" class="nav-item">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item">Leer</a>
+    <a href="JUEGOS2.html" class="nav-item">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item">Contacto</a>
+</nav>
+
+<div class="container">
+
+    <!-- Contenedor para el video -->
+    <div class="video-container">
+        <button class="nav-button prev" onclick="changeStory(-1)">&#9665;</button>
+        <video id="video-player" controls>
+            <source id="video-source" src="VIDEOS/Cuento _Panda/Cuento 2 Part 1.mp4 2 Part 1.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+        <button class="nav-button next" onclick="changeStory(1)">&#9655;</button>
+    </div>
+
+    <!-- Contenedor para el texto -->
+    <div class="story-container">
+        <p id="story-text">texto vacío</p>
+    </div>
+    
+    <!-- Botón para ir al cuestionario -->
+    <div id="quiz-button-container" style="display: none;">
+        <button class="quiz-button" onclick="redirectToQuiz()">Ir al Cuestionario</button>
+    </div>
+
+</div>
+<footer>
+    <p>&copy; 2025 Lee con Zuri  <img src="Images/Zuri_ico.png" alt="Imagen del menú" class="menu-image"></p>
+</footer>	
+<script>
+const stories = [
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 1.mp4", text: "Coco era un panda que amaba dormir. Pasaba todo el día acostado bajo un árbol de bambú. " },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 2.mp4", text: "Soñaba con ser el mejor saltador del bosque, pero nunca practicaba. Solo decía: “Mañana empiezo”. "},
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 3.mp4", text: "Un día, un conejo le dijo: “Si quieres saltar alto, debes entrenar”. Coco suspiró, pero aceptó intentarlo." },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 4.mp4", text: "Coco intentó saltar, pero apenas se movió. Se sintió cansado y quiso dormir otra vez." },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 5.mp4", text: "Cada día practicó un poquito más. Al principio le costó, pero poco a poco mejoró." },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 6.mp4", text: "En una competencia del bosque, Coco dio su mejor salto. No fue el más alto, pero logró lo que nunca pensó posible." },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 7.mp4", text: "Todos lo felicitaron. “No importa si no ganas, lo importante es intentarlo”, dijo el conejo. " },
+    { src: "VIDEOS/Cuento _Panda/Cuento 2 Part 8.mp4", text: "Coco seguía amando dormir, pero ahora también disfrutaba moverse y mejorar cada día." },
+    { src: "Videos/story9.gif", text: "Fin" }
+];
+
+let currentIndex = 0; // Índice actual del video
+
+function changeStory(direction) {
+    // Actualizar el índice
+    currentIndex += direction;
+
+    // Comprobar si el índice está fuera de rango
+    if (currentIndex >= stories.length) {
+        currentIndex = 0;
+    } else if (currentIndex < 0) {
+        currentIndex = stories.length - 1;
+    }
+
+    // Actualizar video y texto
+    updateStory();
+}
+
+function updateStory() {
+    // Actualizar video
+    const videoSource = document.getElementById("video-source");
+    videoSource.src = stories[currentIndex].src;
+    const videoPlayer = document.getElementById("video-player");
+    videoPlayer.load();  // Recargar video
+
+    // Actualizar texto
+    document.getElementById("story-text").innerHTML = stories[currentIndex].text;
+
+    // Reproducir video automáticamente
+    videoPlayer.play();
+
+    // Mostrar u ocultar el botón de cuestionario
+    const quizButtonContainer = document.getElementById("quiz-button-container");
+    if (currentIndex === stories.length - 1) {
+        quizButtonContainer.style.display = "block";
+    } else {
+        quizButtonContainer.style.display = "none";
+    }
+}
+
+// Inicializar el primer video
+updateStory();
+
+// Función para redirigir al cuestionario
+function redirectToQuiz() {
+    window.location.href = "QUIZ_Coco.html"; // Cambiar "CUestionario.html" a la URL del cuestionario
+}
+
+
+</script>
+<style>
+footer {
+ 
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+</style>

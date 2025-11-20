@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros</title>
+    <link rel="icon" href="Images/Zuri_ico.png" type="image/png">
+
+    <link rel="stylesheet" href="CSS/AcercaDe.css"> <!-- Enlace al archivo CSS para estilos -->
+    <link rel="stylesheet" href="CSS/Style.css">
+    <script src="JS/AcercaDe.js"></script>
+    <link rel="stylesheet" href="CSS/main.css" />
+    <script src="JS/JavaS_Index.js"></script>
+</head>
+<body>
+  <audio id="click-sound" src="Sounds/Sonidos_AcercaD/marimba.mp3" preload="auto"></audio>
+  <audio id="click-sound2" src="Sounds/Sonidos_AcercaD/tink.mp3" preload="auto"></audio>
+  <!-----------------------------Menu------------------------------->
+<nav class="nav">
+    <a href="Index.html" class="nav-item">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item">Leer</a>
+    <a href="JUEGOS2.html" class="nav-item">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item">Contacto</a>
+  </nav>
+  
+  <!-----------------------------//------------------------------>
+  <!-----------------------------BANNER------------------------------->
+  <div class="carousel" id="carousel">
+       <!-- Logo fijo -->
+       <img src="Images/logos/logo suri.png" alt="Logo Zuri" class="logo-banner">
+    <div class="carousel-images">
+        <img src="Images/cute-astronaut-kid-playing.jpg" alt="Imagen 1">
+        <img src="Images/happy-kids-elementary-school.jpg" alt="Imagen 2">
+        <img src="Images/side-view-smiley-kids-applauding.jpg" alt="Imagen 3">
+        <img src="Images/children-playing-grass.jpg" alt="Imagen 4">
+    </div>
+    <div class="carousel-indicators">
+        <div class="carousel-indicator active"></div>
+        <div class="carousel-indicator"></div>
+        <div class="carousel-indicator"></div>
+        <div class="carousel-indicator"></div>
+    </div>
+</div>
+
+
+
+<section class="comic-section">
+  <h2 class="comic-title">📖 ¡Explora, Aprende y Juega con Zuri!</h2>
+
+  <div class="comic-grid">
+
+    <!-- Tarjeta 1 -->
+    <div class="comic-card" onclick="openModal('modalZuri')">
+      <img src="Images/btn1.png" alt="Zuri personaje">
+      <h3>Zuri</h3>
+      <p>Tu guía de aventuras educativas.</p>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="comic-card" onclick="openModal('modalCuentos')">
+      <img src="Images/Botones_Menu_Seccion/btn3.png" alt="Cuentos">
+      <h3>Cuentos</h3>
+      <p>Historias ilustradas y divertidas.</p>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="comic-card" onclick="openModal('modalExplora')">
+      <img src="Images/Botones_Menu_Seccion/btn2.png" alt="Explora">
+      <h3>Explora</h3>
+      <p>Juegos, música y actividades.</p>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="comic-card" onclick="openModal('modalAccesible')">
+      <img src="Images/Zuricata3.png" alt="Accesible">
+      <h3>Fácil de usar</h3>
+      <p>Diseñado para los más peques.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODALES -->
+<div id="modalZuri" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalZuri')">&times;</span>
+    <h2>¿Quién es Zuri?</h2>
+    <p>Zuri es tu compañera digital: te guía para leer, jugar y aprender de forma divertida y segura.</p>
+  </div>
+</div>
+
+<div id="modalCuentos" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalCuentos')">&times;</span>
+    <h2>Cuentos Interactivos</h2>
+    <p>Disfruta cuentos con imágenes, narración y actividades que estimulan la imaginación.</p>
+  </div>
+</div>
+
+<div id="modalExplora" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalExplora')">&times;</span>
+    <h2>Explora con Zuri</h2>
+    <p>Sumérgete en juegos, canciones y secciones educativas para aprender jugando.</p>
+  </div>
+</div>
+
+<div id="modalAccesible" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modalAccesible')">&times;</span>
+    <h2>Diseño Accesible</h2>
+    <p>Interfaz pensada para niños pequeños: colores suaves, botones grandes y navegación sencilla.</p>
+  </div>
+</div>
+
+
+
+	</body>
+  <footer><p>&copy; 2025 Lee con Zuri <img src="Images/Zuri_ico.png" alt="Imagen del menú" class="menu-image"></p></footer>
+
+</html>

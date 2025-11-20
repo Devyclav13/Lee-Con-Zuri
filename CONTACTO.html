@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="icon" href="Images/Zuri_ico.png" type="image/png">
+    <link rel="stylesheet" href="CSS/Contacto.css"> <!-- Enlace al archivo CSS para estilos -->
+    <link rel="stylesheet" href="CSS/main.css" />
+    <script src="JS/JavaS_Index.js"></script>
+    <link rel="stylesheet" href="CSS/Style.css">
+   
+</head>
+<body>
+<!-----------------------------Menu------------------------------->
+
+<nav class="nav">
+    <a href="Index.html" class="nav-item">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item">Leer</a>
+    <a href="JUEGOS2.html" class="nav-item">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item">Contacto</a>
+  </nav>
+
+<!-----------------------------//------------------------------>
+   
+<!-----------------------------BANNER------------------------------->
+<div class="carousel" id="carousel">
+     <!-- Logo fijo -->
+     <img src="Images/logos/logo suri.png" alt="Logo Zuri" class="logo-banner">
+    <div class="carousel-images">
+        <img src="Images/cute-astronaut-kid-playing.jpg" alt="Imagen 1">
+        <img src="Images/happy-kids-elementary-school.jpg" alt="Imagen 2">
+        <img src="Images/side-view-smiley-kids-applauding.jpg" alt="Imagen 3">
+        <img src="Images/children-playing-grass.jpg" alt="Imagen 4">
+    </div>
+    <div class="carousel-indicators">
+        <div class="carousel-indicator active"></div>
+        <div class="carousel-indicator"></div>
+        <div class="carousel-indicator"></div>
+        <div class="carousel-indicator"></div>
+    </div>
+</div>
+                
+       <!-----------------------------//--------------------------------->
+      
+     <!-- FORMULARIO DE CONTACTO -->
+  <section class="contact-section">
+    <div class="contact-container bounce-in">
+        <h2>
+            <img src="Images/Botones_Menu_Seccion/btn4.png" alt="Azuricata" style="width: 40px; vertical-align: middle; margin-right: 10px;">
+            📬 Contáctanos
+          </h2>
+      <p class="subtitle">Estamos aquí para ayudarte </p>
+
+    <form class="contact-form" action="enviar.php" method="POST">
+  <div class="form-group">
+    <label for="name"><i class='bx bx-user'></i> Nombre</label>
+    <input type="text" id="name" name="name" placeholder="Tu nombre completo" required />
+  </div>
+
+  <div class="form-group">
+    <label for="email"><i class='bx bx-envelope'></i> Correo Electrónico</label>
+    <input type="email" id="email" name="email" placeholder="ejemplo@email.com" required />
+  </div>
+
+  <div class="form-group">
+    <label for="message"><i class='bx bx-message-rounded-detail'></i> Mensaje</label>
+    <textarea id="message" name="message" rows="4" placeholder="Escríbenos tu mensaje..." required></textarea>
+  </div>
+
+  <button type="submit" class="btn-enviar">🚀 Enviar Mensaje</button>
+</form>
+
+      <div class="contact-info fade-in">
+        
+        <p><i class='bx bx-envelope'></i> <strong>Email:</strong> leeconzuri@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer><p>&copy; 2025 Lee con Zuri  <img src="Images/Zuri_ico.png" alt="Imagen del menú" class="menu-image"></p></footer>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Juego de Agua</title>
+  <link rel="icon" href="Images/Sol.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: url("Images/Fondo (1).png");
+      overflow: hidden;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      width: 100%;
+      max-width: 800px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hud-item {
+      background: white;
+      border-radius: 1rem;
+      padding: 10px 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      color: #444;
+      font-weight: 600;
+    }
+
+    .hud-item i {
+      background: linear-gradient(to right, #1896bd, #3ecac1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-right: 10px;
+    }
+
+    .game-container {
+      position: relative;
+      width: 90vw;
+      max-width: 900px;
+      aspect-ratio: 4/3;
+      background-image: url("Images/Fondo (1).png");
+      border: 6px solid #55f7ec;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .water-drop {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background-image: url("Images/Imagenes_juegos/Gota.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      cursor: pointer;
+      animation: fall 6s linear infinite;
+      z-index: 1;
+      transition: transform 0.1s ease-out;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(120vh); }
+    }
+    .water-drop {
+
+  animation: fall 10s linear infinite;
+  
+}
+    .menu, .pause-menu, .end-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("Images/Fondo (1).png");
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border-radius: 2rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .end-screen { display: none; }
+
+    button {
+      margin: 10px;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 1rem;
+      background: linear-gradient(to right, #1896bd, #3ecac1);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .pause-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 5;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #3389eb;
+    }
+
+    .pause-button:hover {
+      color: #1551f7;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      color: rgb(31, 29, 29);
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .hud { flex-direction: column; gap: 10px; align-items: center; }
+      .hud-item { font-size: 1.2rem; padding: 8px 16px; }
+      button { font-size: 1rem; padding: 10px 20px; }
+      .pause-button { font-size: 1.5rem; top: 10px; right: 10px; }
+    }
+
+    @media (max-width: 1280px) {
+      .game-container { width: 95vw; height: auto; aspect-ratio: 4/3; }
+      .hud-item { font-size: 1.3rem; padding: 10px 18px; }
+      button { font-size: 1.1rem; padding: 10px 24px; }
+    }
+
+    @media (max-height: 700px) {
+      .hud { flex-direction: column; gap: 15px; align-items: center; }
+      .game-container { aspect-ratio: auto; height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hud">
+    <div class="hud-item"><i class="fas fa-droplet"></i> <span id="score">0</span></div>
+    <div class="hud-item"><i class="fas fa-clock"></i> <span id="timer">60</span></div>
+  </div>
+
+  <div class="game-container" id="game">
+    <button class="pause-button" id="pauseBtn"><i class="fas fa-pause"></i></button>
+
+    <div class="menu" id="menu">
+      <h1>¡Atrapa las gotas!</h1>
+      <button id="startBtn">Iniciar juego</button>
+      <button onclick="exitGame()">Salir</button>
+    </div>
+
+    <div class="pause-menu" id="pauseMenu" style="display: none;">
+      <h2>Juego en pausa</h2>
+      <button id="resumeBtn">Reanudar</button>
+      <button id="pauseRestartBtn">Reiniciar</button>
+      <button onclick="exitGameM()">Salir</button>
+    </div>
+
+    <div class="end-screen" id="endScreen">
+      <h1>¡Tiempo terminado!</h1>
+      <p>Gotas atrapadas: <span id="finalScore">0</span></p>
+      <button id="restartBtn">Reiniciar</button>
+      <button onclick="exitGameM()">Salir</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 l
+  </footer>
+
+  <audio id="dropSound" src="Sounds/pop.mp3" preload="auto"></audio>
+  <audio id="confettiSound" src="Sounds/Confetti.mp3" preload="auto"></audio>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const pauseRestartBtn = document.getElementById("pauseRestartBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const menu = document.getElementById("menu");
+    const pauseMenu = document.getElementById("pauseMenu");
+    const endScreen = document.getElementById("endScreen");
+    const game = document.getElementById("game");
+    const scoreDisplay = document.getElementById("score");
+    const timerDisplay = document.getElementById("timer");
+    const finalScore = document.getElementById("finalScore");
+    const dropSound = document.getElementById("dropSound");
+    const confettiSound = document.getElementById("confettiSound");
+
+    let score = 0;
+    let timeLeft = 5;
+    let gameInterval;
+    let dropInterval;
+
+    function createDrop() {
+      const drop = document.createElement("div");
+      drop.className = "water-drop";
+      drop.style.left = Math.random() * (game.offsetWidth - 5) + "px";
+      drop.addEventListener("click", () => {
+        dropSound.currentTime = 0;
+        dropSound.play();
+        score++;
+        scoreDisplay.textContent = score;
+        drop.remove();
+      });
+      game.appendChild(drop);
+      setTimeout(() => drop.remove(), 6000);
+    }
+
+    function startGame() {
+      clearInterval(gameInterval);
+      clearInterval(dropInterval);
+      document.querySelectorAll(".water-drop").forEach(drop => drop.remove());
+
+      score = 0;
+      timeLeft = 60;
+      scoreDisplay.textContent = score;
+      timerDisplay.textContent = timeLeft;
+      menu.style.display = "none";
+      pauseMenu.style.display = "none";
+      endScreen.style.display = "none";
+
+      dropInterval = setInterval(createDrop, 800);
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = timeLeft;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function endGame() {
+      clearInterval(gameInterval);
+      clearInterval(dropInterval);
+      document.querySelectorAll(".water-drop").forEach(drop => drop.remove());
+      finalScore.textContent = score;
+      endScreen.style.display = "flex";
+
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+      confettiSound.currentTime = 0;
+      confettiSound.play();
+    }
+
+    function pauseGame() {
+      clearInterval(gameInterval);
+      clearInterval(dropInterval);
+      pauseMenu.style.display = "flex";
+    }
+
+    function resumeGame() {
+      pauseMenu.style.display = "none";
+      dropInterval = setInterval(createDrop, 800);
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = timeLeft;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function exitGameM() {
+      location.reload(); // Simple exit: reload the page
+    }
+    function exitGame() {
+      window.location.href = "JUEGOS3.html";
+    }
+    startBtn.addEventListener("click", startGame);
+    restartBtn.addEventListener("click", startGame);
+    pauseRestartBtn.addEventListener("click", startGame);
+    resumeBtn.addEventListener("click", resumeGame);
+    pauseBtn.addEventListener("click", pauseGame);
+  </script>
+</body>
+</html>

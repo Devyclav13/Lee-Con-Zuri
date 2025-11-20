@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-----SCRIPT DEL CONFETTI------------>
+ <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cuestionario - ¿Dónde está Yoyo?</title>
+  <link rel="icon" href="Images/Nube (1).png" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+    
+    .menu-image {
+    width: 17px; /* o el tamaño que necesites */
+    margin-bottom: 0px;}
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #6ff8f1, #6463b1);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .game-container {
+      width: 90%;
+      max-width: 750px;
+      background: #fdfdfd;
+      border: 5px solid #6f94f8;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .hud-bar {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 20px;
+      background: #61bbe6;
+      border-radius: 12px 12px 0 0;
+      box-shadow: inset 0 -4px #1c89d1;
+      font-size: 13px;
+    }
+
+    .hud-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      margin-top: 0;
+      color: #535251;
+      margin-bottom: 25px;
+      border-bottom: 2px dashed #6f9bf8;
+      padding-bottom: 10px;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #444;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .option {
+      background: #6faff8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px #4e6fac;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .option:hover {
+      transform: scale(1.02);
+      background: #577dc4;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .correct {
+      color: green;
+    }
+
+    .incorrect {
+      color: rgb(207, 17, 42);
+    }
+
+    .result-image {
+      display: block;
+      margin: 20px auto;
+      width: 100px;
+    }
+
+    .buttons-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 10px 18px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+
+    .btn-story {
+      background: #3778f1;
+      color: white;
+    }
+
+    .btn-story:hover {
+      background: #c75d59;
+    }
+
+    .btn-exit {
+      background: #ef5350;
+      color: white;
+    }
+
+    .btn-exit:hover {
+      background: #c62828;
+    }
+
+    .btn-restart {
+      background: #ffee58;
+      color: #333;
+    }
+
+    .btn-restart:hover {
+      background: #fdd835;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <!-- HUD -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <img src="https://img.icons8.com/emoji/48/heart-suit.png" class="hud-icon" />
+        <span>Correctas: <span id="correctCount">0</span></span>
+      </div>
+      <div class="hud-item">
+        <img src="https://img.icons8.com/emoji/48/cross-mark-emoji.png" class="hud-icon" />
+        <span>Incorrectas: <span id="incorrectCount">0</span></span>
+      </div>
+      <div class="hud-item">
+        <button class="btn btn-story" onclick="viewStory()">📘 Ver cuento</button>
+        <button class="btn btn-exit" onclick="exitQuiz()">❌ Salir</button>
+      </div>
+    </div>
+
+    <h1>La nube Solita </h1>
+
+    <div id="question" class="question">Cargando pregunta...</div>
+    <div class="options">
+      <button class="option" onclick="checkAnswer('A')">A) </button>
+      <button class="option" onclick="checkAnswer('B')">B) </button>
+      <button class="option" onclick="checkAnswer('C')">C) </button>
+      <button class="option" onclick="checkAnswer('D')">D) </button>
+    </div>
+
+    <div id="result" class="result"></div>
+    <img id="result-image" class="result-image" src="" alt="Resultado" style="display: none;" />
+
+    <div class="buttons-bottom" id="end-buttons" style="display: none;">
+      <button class="btn btn-restart" onclick="restartQuiz()">🔁 Reiniciar</button>
+      <button class="btn btn-exit" onclick="exitQuiz()">❌ Salir</button>
+      <button class="btn btn-story" onclick="viewStory()">📘 Ver cuento</button>
+    </div>
+  
+
+  </div>
+
+  <footer><p>&copy; 2025 Lee con Zuri  <img src="Images/Zuri_ico.png" alt="Imagen del menú" class="menu-image"></p></footer>
+
+  <style>
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      color: white;
+      
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+
+  <script>
+     // Sonidos
+    const correctSound = new Audio('Sounds/Sonidos_Quiz/correct.mp3');
+    const incorrectSound = new Audio('Sounds/Sonidos_Quiz/incorrect.mp3');
+    const winSound = new Audio('Sounds/Sonidos_Quiz/winn.mp3');
+    const lossSound = new Audio('Sounds/Sonidos_Quiz/loss.mp3');  // Sonido para mayoría de respuestas incorrectas
+
+    const questions = [
+      { question: "1.- ¿Cómo se llama la nube del cuento?", options: [" Clarita.", "Soleada", "Solita", "Nubecita"], correct: "C" },
+      { question: "2.- ¿Quién invitó a Solita a dar una vuelta por el cielo?", options: ["El viento", "El sol", " La luna", "Otra nube"], correct: "B" },
+      { question: "3.- ¿Qué sintió Solita en su pancita?", options: ["Hambre", "Cosquillas", "Frío", "Dolor"], correct: "B" },
+      { question: "4.- ¿Qué empezó a caer de Solita?", options: ["Estrellas", "Hojas", "Lluvia", "Nieve"], correct: "C" },
+      { question: "5.- ¿Cómo se sintió Solita al final del cuento?", options: ["Triste", "Asustada", "Cansada", " Feliz"], correct: "D" }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let incorrect = 0;
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("question").textContent = q.question;
+      const opts = document.querySelectorAll(".option");
+      for (let i = 0; i < opts.length; i++) {
+        opts[i].textContent = `${String.fromCharCode(65 + i)}) ${q.options[i]}`;
+        opts[i].style.display = "block";
+      }
+      document.getElementById("result").textContent = "";
+    }
+
+    function checkAnswer(answer) {
+      const q = questions[currentQuestion];
+      const result = document.getElementById("result");
+
+      if (answer === q.correct) {
+  score++;
+  correctSound.play(); // ← reproducir sonido correcto
+  result.textContent = "✅ ¡Correcto!";
+  result.className = "result correct";
+} else {
+  incorrect++;
+  incorrectSound.play(); // ← reproducir sonido incorrecto
+  result.textContent = `❌ Incorrecto. Respuesta correcta: ${q.correct}) ${q.options[q.correct.charCodeAt(0) - 65]}`;
+  result.className = "result incorrect";
+}
+
+      updateHUD();
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        setTimeout(loadQuestion, 1500);
+      } else {
+        setTimeout(showFinalResult, 1500);
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById("correctCount").textContent = score;
+      document.getElementById("incorrectCount").textContent = incorrect;
+    }
+
+    function showFinalResult() {
+      const result = document.getElementById("result");
+      const image = document.getElementById("result-image");
+      const opts = document.querySelectorAll(".option");
+      const btns = document.getElementById("end-buttons");
+      if (score >= Math.ceil(questions.length / 2)) {
+  winSound.play(); // ← reproducir sonido de victoria
+  result.textContent = `🎉 ¡Buen trabajo! Puntaje: ${score}`;
+  result.className = "result correct";
+  image.src = "Images/Sol.png";
+  // Confetti si todas están bien
+  if (score === questions.length) {
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.6 }
+    });
+  }
+}
+        // Ocultar la pregunta
+    const questionDiv = document.getElementById("question");
+  questionDiv.style.display = "none";
+
+      if (score >= Math.ceil(questions.length / 2)) {
+        result.textContent = `🎉 ¡Buen trabajo! Puntaje: ${score}`;
+        result.className = "result correct";
+        image.src = "Images/Sol.png";
+        
+    // 🎊 Mostrar confeti si todas están bien
+    if (score === questions.length) {
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+    }
+      } else {
+      lossSound.play(); // ← reproducir sonido de pérdida cuando la mayoría son incorrectas
+      result.textContent = `😢 Intenta otra vez. Puntaje: ${score}`;
+      result.className = "result incorrect";
+      image.src = "Images/Nube.png";
+      }
+
+      image.style.display = "block";
+      opts.forEach(btn => btn.style.display = "none");
+      btns.style.display = "flex";
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      incorrect = 0;
+      updateHUD();
+      document.getElementById("result").textContent = "";
+      document.getElementById("result-image").style.display = "none";
+      document.getElementById("end-buttons").style.display = "none";
+      document.getElementById("question").style.display = "block";
+      loadQuestion();
+    }
+
+    function viewStory() {
+      window.location.href = "Cuento_Nube.html";
+    }
+
+    function exitQuiz() {
+        window.location.href = "CUENTOS.html";
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

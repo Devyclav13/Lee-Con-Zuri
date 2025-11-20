@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Zuri Prototipo</title>
+    <link rel="icon" href="Images/Zuri_ico.png" type="image/png">
+    <link rel="stylesheet" href="CSS/Style.css">
+    <link rel="stylesheet" href="CSS/main.css" />
+    <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+    <script src="JS/JavaS_Index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!------------------------Sonido de los botones gigantes------------------------------>
+    <audio id="section-sound" src="Sounds/boton.mp3" preload="auto"></audio>
+
+<!-----------------------------Menu------------------------------->
+<nav class="nav">
+    <a href="#" class="nav-item">Inicio</a>
+    <a href="CUENTOS.html" class="nav-item">Leer</a>
+    <a href="JUEGOS3.html" class="nav-item">Jugar</a>
+    <a href="ACERCADE.html" class="nav-item">Acerca de</a>
+    <a href="CONTACTO.html" class="nav-item">Contacto</a>
+  </nav>
+
+<!-----------------------------//------------------------------>
+<!-----------------------------BANNER------------------------------->
+    <div class="carousel" id="carousel">
+        <!-- Logo fijo -->
+    <img src="Images/logos/logo suri.png" alt="Logo Zuri" class="logo-banner">
+
+        <div class="carousel-images">
+            <img src="Images/cute-astronaut-kid-playing.jpg" alt="Imagen 1">
+            <img src="Images/happy-kids-elementary-school.jpg" alt="Imagen 2">
+            <img src="Images/side-view-smiley-kids-applauding.jpg" alt="Imagen 3">
+            <img src="Images/children-playing-grass.jpg" alt="Imagen 4">
+        </div>
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+            <div class="carousel-indicator"></div>
+        </div>
+    </div>
+<!-----------------------------//------------------------------>
+	<!-- One -->
+    <section id="one" class="tiles">
+        <article>
+            <span class="image">
+                <img src="Images/btn1.png" alt="" />
+            </span>
+            <header class="major">
+                <h3><a href="CUENTOS.html" class="link">Cuentos</a></h3>
+                <p>Explora nuestro catálogo de cuentos</p>
+            </header>
+        </article>
+        	<!-- UNO -->
+
+            	<!-- DOS -->
+        <article>
+            <span class="image">
+                <img src="Images/Botones_Menu_Seccion/btn2.png" alt="" />
+            </span>
+            <header class="major">
+                <h3><a href="JUEGOS2.html" class="link">Minijuegos</a></h3>
+                <p>Explora nuestro catálogo de mini-juegos</p>
+            </header>
+        </article>
+        	<!-- DOS -->
+
+            	<!-- TRES -->
+        <article>
+            <span class="image">
+                <img src="Images/Botones_Menu_Seccion/btn3.png" alt="" />
+            </span>
+            <header class="major">
+                <h3><a href="ACERCADE.html" class="link">Lee con Zuri</a></h3>
+                <p>Conoce más sobre Zuri.</p>
+            </header>
+        </article>
+        	<!-- TRES -->
+
+            	<!-- CUATRO -->
+        <article>
+            <span class="image">
+                <img src="Images/Botones_Menu_Seccion/btn4.png" alt="" />
+            </span>
+            <header class="major">
+                <h3><a href="CONTACTO.html" class="link">Contacto</a></h3>
+                <p>Contáctanos</p>
+            </header>
+        </article>
+        	<!-- CUATRO -->
+       
+    </section>
+
+<!------------------------------//------------------------------>
+    <footer>
+        <p>&copy; 2025 Lee con Zuri  <img src="Images/Zuri_ico.png" alt="Imagen del menú" class="menu-image">  </p>
+    </footer>	
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll("section.tiles a.link");
+      const sound = document.getElementById("section-sound");
+  
+      links.forEach(link => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault(); // Evita el salto inmediato
+          if (sound) {
+            sound.currentTime = 0;
+            sound.play().catch(err => console.warn("Error al reproducir sonido:", err));
+          }
+  
+          // Espera al sonido antes de redirigir
+          setTimeout(() => {
+            window.location.href = this.href;
+          }, 300); // Ajusta el tiempo si tu sonido dura más
+        });
+      });
+    });
+  </script>
+  
+
+</html>
